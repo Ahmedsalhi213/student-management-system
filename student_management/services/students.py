@@ -57,6 +57,29 @@ class StudentService:
         self._save(students)
         return student
 
+    # ------------------------------------------------------------------- update
+    def update_student(self, target_id: str, **changes: object) -> Student:
+        allowed = {"first_name", "last_name", "email", "program", "academic_year"}
+        unknown = set(changes) - allowed
+        if unknown:
+            raise ValidationError(f"Fields cannot be modified: {', '.join(sorted(unknown))}.")
+
+        students = self._load()
+        target = next((s for s in students if s.student_id == target_id), None)
+        if target is None:
+            raise NotFoundError(f"No student found with id {target_id}.")
+
+        for field, value in changes.items():
+            setattr(target, field, value)
+        self._validate(target)
+
+        for other in students:
+            if other is not target and other.email.lower() == target.email.lower():
+                raise DuplicateError(f"E-mail {target.email} is already used by another student.")
+
+        self._save(students)
+        return target
+
     # --------------------------------------------------------------------- read
     def get_student(self, student_id: str) -> Student:
         for student in self._load():
