@@ -89,3 +89,17 @@ class StudentService:
 
     def list_students(self) -> List[Student]:
         return sorted(self._load(), key=lambda s: s.student_id)
+
+    def search(self, term: str) -> List[Student]:
+        """Case-insensitive search on id, full name, e-mail and program."""
+        needle = (term or "").strip().lower()
+        if not needle:
+            return []
+        results = []
+        for student in self._load():
+            haystack = " ".join(
+                [student.student_id, student.full_name, student.email, student.program]
+            ).lower()
+            if needle in haystack:
+                results.append(student)
+        return sorted(results, key=lambda s: s.student_id)
