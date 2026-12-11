@@ -7,11 +7,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from student_management.errors import DomainError  # noqa: E402
 from student_management.models import Course, Student  # noqa: E402
-from student_management.services import (  # noqa: E402
-    DomainError,
-    build_services,
-)
+from student_management.repository import JsonRepository  # noqa: E402
+from student_management.services.courses import CourseService  # noqa: E402
+from student_management.services.grades import GradeService  # noqa: E402
+from student_management.services.students import StudentService  # noqa: E402
 
 DATABASE = "data/db.json"
 
@@ -37,7 +38,10 @@ GRADES = [
 
 
 def main() -> None:
-    students, courses, grades = build_services(DATABASE)
+    repository = JsonRepository(DATABASE)
+    students = StudentService(repository)
+    courses = CourseService(repository)
+    grades = GradeService(repository)
 
     for course in COURSES:
         try:
