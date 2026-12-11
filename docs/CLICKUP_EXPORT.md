@@ -32,8 +32,8 @@ Backlog  ->  To Do  ->  In Progress  ->  Testing  ->  Done
 | Task | User story | Assignee | Priority | Points | Due date | Status |
 |------|-----------|----------|----------|--------|----------|--------|
 | Register a student | US01 | Ahmed Salhi | High | 5 | 2026-11-27 | Done |
-| Record marks for a course | US03 | Yacine Meziane | High | 8 | 2026-12-02 | Done |
-| Manage courses | US05 | Meriem Lakhdari | Medium | 5 | 2026-12-03 | Done |
+| Record marks for a course | US03 | Yacine Meziane | High | 8 | 2026-12-03 | Done |
+| Manage courses | US05 | Meriem Lakhdari | Medium | 5 | 2026-12-01 | Done |
 | View transcript and averages | US04 | Nadia Benali | High | 5 | 2026-12-08 | Done |
 | Modify a student record | US02 | Meriem Lakhdari | Medium | 3 | 2026-12-09 | Done |
 | Search students | US06 | Sofiane Boudjelal | Low | 3 | 2026-12-10 | Done |
