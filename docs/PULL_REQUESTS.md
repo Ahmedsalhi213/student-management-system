@@ -12,6 +12,7 @@ the trace of each integration.
 | #4 | `feature/us04-view-grades` | Student transcript and admission status | Nadia Benali | Yacine Meziane | `189c2fd`, `a3aa287` | `ea2889c` |
 | #5 | `feature/us02-modify-student` | Modify student information safely | Meriem Lakhdari | Nadia Benali | `18ee3ce`, `ebd263f` | `93b095c` |
 | #6 | `feature/us06-search-student` | Case-insensitive student search | Sofiane Boudjelal | Ahmed Salhi | `159829b`, `46f5446` | `6146231` |
+| #7 | `feature/web-dashboard` | Web dashboard, JSON API and UI tests | Ahmed Salhi | Nadia Benali | `feat(web): add dashboard, JSON API and UI tests` | merged 12/12/2026 |
 
 ## Review notes
 
@@ -56,6 +57,15 @@ the trace of each integration.
   the name.
 * **Sofiane:** normalised the search term and the haystack to lower case,
   included id, full name, e-mail and program, and returned results sorted by id.
+
+### PR #7 — Web dashboard
+
+* **Nadia:** the dashboard must not duplicate business rules; the average and the
+  admission decision have to come from the services. Add tests on the HTTP status
+  codes, not only on the JSON payload.
+* **Ahmed:** the Flask layer only parses requests and serialises service results;
+  six API tests cover the page, health, creation, validation, grade/report
+  consistency and a 404. The front end is plain HTML/CSS/JS with no build step.
 
 ## Merge policy
 

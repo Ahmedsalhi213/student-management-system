@@ -6,8 +6,9 @@ University, Biskra — Agile Management Methods, 2026/2027).
 
 The application lets the administrative staff of the Computer Science
 department register students, manage courses, record marks and search for a
-student. The project is organised as a two-sprint Scrum project tracked in
-ClickUp and versioned with Git/GitHub.
+student. It ships with two interfaces over the same service layer: a scriptable
+command line tool and a web dashboard. The project is organised as a
+two-sprint Scrum project tracked in ClickUp and versioned with Git/GitHub.
 
 ## Features
 
@@ -19,6 +20,33 @@ ClickUp and versioned with Git/GitHub.
 | US04 | View a transcript with averages and admission status | 2 |
 | US02 | Modify student information | 2 |
 | US06 | Search students by id, name, e-mail or program | 2 |
+
+## Web dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+```bash
+pip install -r requirements.txt
+python main.py web
+```
+
+The command starts a local Flask server on <http://127.0.0.1:8000> and opens
+the browser. The dashboard provides:
+
+* a **dashboard** with KPIs, course performance, admission rate and the top
+  students;
+* a **students** page with live search, registration and edition;
+* a **courses** page with credits, enrolment and average per course;
+* a **grades** page to record a mark and open the printable transcript of any
+  student.
+
+All the business rules live in the existing services: the web layer only parses
+the request, calls a service and serialises the result. Errors are returned as
+JSON with the right HTTP status (400 validation, 404 not found, 409 duplicate).
+The front end is plain HTML, CSS and JavaScript, with no build step and no
+external dependency.
+
+![Transcript](docs/screenshots/transcript.png)
 
 ## Project structure
 
@@ -33,17 +61,22 @@ student-management-system/
 │   │   ├── students.py          # US01, US02, US06
 │   │   ├── courses.py           # US05
 │   │   └── grades.py            # US03, US04
-│   └── commands/                # one module per CLI command
-├── tests/                       # 38 unit tests (unittest)
+│   ├── commands/                # one module per CLI command
+│   └── web/
+│       ├── app.py               # Flask application and JSON API
+│       ├── templates/           # dashboard page
+│       └── static/              # stylesheet and JavaScript
+├── tests/                       # 44 unit tests (unittest)
 ├── scripts/seed_demo.py         # demo data generator
-├── docs/                        # Scrum artefacts, backlog, PR log
+├── docs/                        # Scrum artefacts, backlog, PR log, screenshots
 └── data/                        # JSON database (ignored by Git)
 ```
 
 ## Requirements
 
 * Python 3.10 or newer
-* No third-party dependency (standard library only)
+* Flask 3 for the web dashboard (`pip install -r requirements.txt`); the
+  command line tool only uses the standard library
 
 ## Usage
 
@@ -53,6 +86,7 @@ python main.py add-student --id S001 --first-name Ahmed --last-name Salhi --emai
 python main.py add-grade --student S001 --course GL301 --score 15.5
 python main.py report --student S001
 python main.py search ahmed
+python main.py web
 ```
 
 Example session:
@@ -73,8 +107,9 @@ General average: 13.75/20   -> ADMITTED
 python -m unittest discover -s tests -t . -v
 ```
 
-The 38 tests cover the six user stories: validation rules, duplicate
-detection, mark recording, averages, transcript and search.
+The 44 tests cover the six user stories and the HTTP layer: validation rules,
+duplicate detection, mark recording, averages, transcript, search, JSON API
+status codes and page delivery.
 
 ## Agile organisation
 
@@ -97,8 +132,10 @@ detection, mark recording, averages, transcript and search.
 | `feature/us04-view-grades` | transcript display |
 | `feature/us02-modify-student` | student update |
 | `feature/us06-search-student` | student search |
+| `feature/web-dashboard` | Flask dashboard, JSON API and UI tests |
 
 ## Tags
 
 * `v0.1.0-sprint1` — end of Sprint 1
 * `v1.0.0` — end of Sprint 2
+* `v1.1.0` — web dashboard

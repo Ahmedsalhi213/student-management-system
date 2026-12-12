@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a4a">
+  <title>Student Management System — Biskra University</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23143764'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ------------------------------------------------------------------ sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div class="brand-text">
+          <strong>Student&nbsp;MS</strong>
+          <span>Mohamed Khider University</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <p class="nav-label">Workspace</p>
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="students">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Students</span>
+          <span class="nav-count" id="navStudentCount">0</span>
+        </button>
+        <button class="nav-item" data-view="courses">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Courses</span>
+          <span class="nav-count" id="navCourseCount">0</span>
+        </button>
+        <button class="nav-item" data-view="grades">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+          <span>Grades</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="year-card">
+          <span class="year-dot"></span>
+          <div>
+            <strong>Academic year</strong>
+            <span>2026 / 2027</span>
+          </div>
+        </div>
+        <p class="sidebar-note">Agile Management Methods<br>Practical Work No. 8</p>
+      </div>
+    </aside>
+
+    <!-- --------------------------------------------------------------------- main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div class="page-head">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">A clear view of the department activity.</p>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="search search-top" for="globalSearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input id="globalSearch" type="search" placeholder="Search a student…" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <button class="btn btn-primary" id="quickGradeBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Record mark
+          </button>
+          <div class="profile">
+            <div class="avatar">AS</div>
+            <div class="profile-text">
+              <strong>Ahmed Salhi</strong>
+              <span>Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- --------------------------------------------------------------- dashboard -->
+        <section class="view active" id="view-dashboard">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow">Today&nbsp;·&nbsp;<span id="todayLabel"></span></span>
+              <h2 id="greeting">Welcome back, Ahmed</h2>
+              <p>Students, courses and results are up to date. Here is what is happening in the department today.</p>
+              <div class="hero-actions">
+                <button class="btn btn-light" data-open="student">Add a student</button>
+                <button class="btn btn-outline-light" data-open="course">Create a course</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="ring ring-one"></div>
+              <div class="ring ring-two"></div>
+              <div class="hero-stat">
+                <span>General average</span>
+                <strong id="heroAverage">0.00<small>/20</small></strong>
+                <em id="heroAdmitted">0 students admitted</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Course performance</h3>
+                  <p>Average mark per course, out of 20</p>
+                </div>
+                <span class="chip chip-soft" id="courseChip">0 courses</span>
+              </div>
+              <div class="bars" id="coursePerf"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Admissions</h3>
+                  <p>Students with a general average of 10/20 or more</p>
+                </div>
+              </div>
+              <div class="donut-wrap">
+                <div class="donut" id="donut">
+                  <div class="donut-center">
+                    <strong id="donutValue">0%</strong>
+                    <span>admitted</span>
+                  </div>
+                </div>
+                <div class="legend" id="admissionLegend"></div>
+              </div>
+              <div class="top-list" id="topStudents"></div>
+            </article>
+          </div>
+
+          <article class="card table-card">
+            <div class="card-head">
+              <div>
+                <h3>Recent students</h3>
+                <p>The latest records added to the department</p>
+              </div>
+              <a class="link" href="#students">View all students</a>
+            </div>
+            <div id="recentStudents"></div>
+          </article>
+        </section>
+
+        <!-- ---------------------------------------------------------------- students -->
+        <section class="view" id="view-students">
+          <div class="view-head">
+            <div>
+              <h2>Students</h2>
+              <p><span id="studentsCount">0</span> student records · academic year 2026/2027</p>
+            </div>
+            <div class="view-actions">
+              <label class="search" for="studentSearch">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                <input id="studentSearch" type="search" placeholder="Search name, id, e-mail, program" autocomplete="off">
+              </label>
+              <button class="btn btn-primary" id="addStudentBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                Add student
+              </button>
+            </div>
+          </div>
+          <article class="card table-card">
+            <div id="studentsTable"></div>
+          </article>
+        </section>
+
+        <!-- ----------------------------------------------------------------- courses -->
+        <section class="view" id="view-courses">
+          <div class="view-head">
+            <div>
+              <h2>Courses</h2>
+              <p>The courses opened for the 2026/2027 academic year</p>
+            </div>
+            <button class="btn btn-primary" id="addCourseBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              New course
+            </button>
+          </div>
+          <div class="course-grid" id="coursesGrid"></div>
+        </section>
+
+        <!-- ------------------------------------------------------------------ grades -->
+        <section class="view" id="view-grades">
+          <div class="view-head">
+            <div>
+              <h2>Grades</h2>
+              <p>Record a mark and review the transcript of any student</p>
+            </div>
+          </div>
+
+          <div class="grid-2 grade-layout">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Record a mark</h3>
+                  <p>The mark is saved instantly in the database</p>
+                </div>
+                <span class="chip chip-soft">out of 20</span>
+              </div>
+              <form id="gradeForm" class="form">
+                <label class="field">
+                  <span>Student</span>
+                  <select id="gradeStudent" name="student_id" required></select>
+                </label>
+                <label class="field">
+                  <span>Course</span>
+                  <select id="gradeCourse" name="course_code" required></select>
+                </label>
+                <label class="field">
+                  <span>Mark</span>
+                  <input id="gradeScore" name="score" type="number" min="0" max="20" step="0.25" placeholder="e.g. 15.5" required>
+                </label>
+                <button class="btn btn-primary btn-block" type="submit">Save mark</button>
+              </form>
+              <div class="tip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+                Several marks can be recorded for the same course; the course average is recalculated automatically.
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Transcripts</h3>
+                  <p>Open the detailed transcript of a student</p>
+                </div>
+                <span class="chip chip-soft" id="transcriptChip">0 students</span>
+              </div>
+              <div class="transcript-list" id="transcriptList"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ---------------------------------------------------------------- overlays -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="transcriptDrawer" aria-hidden="true">
+    <header class="drawer-head">
+      <div>
+        <span class="eyebrow">Transcript</span>
+        <h3 id="drawerName">Student</h3>
+        <p id="drawerMeta"></p>
+      </div>
+      <button class="icon-btn" id="closeDrawer" aria-label="Close transcript">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="drawerBody"></div>
+    <footer class="drawer-foot">
+      <button class="btn btn-primary btn-block" id="printTranscript">Print transcript</button>
+    </footer>
+  </aside>
+
+  <!-- add / edit student -->
+  <div class="modal" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle" hidden>
+    <div class="modal-card">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow" id="studentModalEyebrow">New record</span>
+          <h3 id="studentModalTitle">Add a student</h3>
+        </div>
+        <button class="icon-btn" data-close="studentModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <form id="studentForm" class="form">
+        <div class="form-row">
+          <label class="field">
+            <span>Student id</span>
+            <input name="student_id" id="studentIdInput" placeholder="S010" pattern="S[0-9]{3,}" required>
+            <small>Format S001</small>
+          </label>
+          <label class="field">
+            <span>Academic year</span>
+            <select name="academic_year" id="studentYearInput">
+              <option value="1">1st year</option>
+              <option value="2">2nd year</option>
+              <option value="3">3rd year</option>
+              <option value="4" selected>4th year</option>
+              <option value="5">5th year</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>First name</span>
+            <input name="first_name" id="studentFirstInput" placeholder="Ahmed" required>
+          </label>
+          <label class="field">
+            <span>Last name</span>
+            <input name="last_name" id="studentLastInput" placeholder="Salhi" required>
+          </label>
+        </div>
+        <label class="field">
+          <span>University e-mail</span>
+          <input name="email" id="studentEmailInput" type="email" placeholder="ahmed.salhi@univ-biskra.dz" required>
+        </label>
+        <label class="field">
+          <span>Program</span>
+          <select name="program" id="studentProgramInput">
+            <option>Software Engineering</option>
+            <option>Data Science</option>
+            <option>Networks and Distributed Systems</option>
+            <option>Information Systems</option>
+          </select>
+        </label>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close="studentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="studentSubmit">Create student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- add course -->
+  <div class="modal" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle" hidden>
+    <div class="modal-card">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">New course</span>
+          <h3 id="courseModalTitle">Create a course</h3>
+        </div>
+        <button class="icon-btn" data-close="courseModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <form id="courseForm" class="form">
+        <div class="form-row">
+          <label class="field">
+            <span>Course code</span>
+            <input name="code" placeholder="GL306" pattern="[A-Z]{2,4}[0-9]{3}" required>
+            <small>Format GL301</small>
+          </label>
+          <label class="field">
+            <span>Credits</span>
+            <input name="credits" type="number" min="1" max="10" value="4" required>
+          </label>
+        </div>
+        <label class="field">
+          <span>Title</span>
+          <input name="title" placeholder="Web Engineering" required>
+        </label>
+        <label class="field">
+          <span>Teacher</span>
+          <input name="teacher" placeholder="Ouaar Hanane">
+        </label>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close="courseModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
