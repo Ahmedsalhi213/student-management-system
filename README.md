@@ -4,6 +4,8 @@ Small academic project developed for **Practical Work No. 8 — Integrated Agile
 Project Management with Git, GitHub, Scrum and ClickUp** (Mohamed Khider
 University, Biskra — Agile Management Methods, 2026/2027).
 
+**GitHub repository:** <https://github.com/Ahmedsalhi213/student-management-system>
+
 The application lets the administrative staff of the Computer Science
 department register students, manage courses, record marks and search for a
 student. It ships with two interfaces over the same service layer: a scriptable

@@ -47,7 +47,7 @@ docs(sprint): add Sprint 1 review and retrospective
 
 ```bash
 git init
-git remote add origin https://github.com/ahmed-salhi/student-management-system.git
+git remote add origin https://github.com/Ahmedsalhi213/student-management-system.git
 
 git switch -c feature/us01-add-student
 git add student_management/models.py student_management/services.py
